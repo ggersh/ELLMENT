@@ -56,9 +56,15 @@ def dashboard():
                            recent_metrics=recent_metrics)
 
 
+@app.route("/ask")
+def ask_page():
+    """Operator-facing mission assistant — clean query interface for pilots/crew."""
+    return render_template("ask.html")
+
+
 @app.route("/query")
 def query_page():
-    """Mission decision aid — NLP query interface."""
+    """Mission decision aid — NLP query interface (developer view)."""
     conn = db()
     recent_queries = conn.execute(
         "SELECT q.*, r.answer, r.confidence FROM queries q "

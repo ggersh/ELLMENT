@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Mission Assistant{% endblock %}
+{% block content %}
+<div style="max-width: 720px; margin: 0 auto;">
+
+    <h1 class="page-title" style="text-align: center; margin-bottom: 0.25rem;">ELLMENT</h1>
+    <p style="text-align: center; font-size: 0.78rem; color: var(--khaki); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem;">Tactical Decision Aid</p>
+
+    <div class="query-input-area" style="margin-bottom: 1.5rem;">
+        <input type="text" class="query-input" id="askInput"
+               placeholder="Ask a question about doctrine, procedures, or threat data..."
+               onkeypress="if(event.key==='Enter')submitAsk()"
+               autofocus>
+        <button class="btn btn-primary" id="askBtn" onclick="submitAsk()">Ask</button>
+    </div>
+
+    <div id="askResponse"></div>
+
+    <div id="suggestedQueries" style="margin-top: 2rem;">
+        <p style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--khaki); margin-bottom: 0.75rem;">Suggested</p>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <a href="#" class="suggest-link" onclick="fillAsk('What is the E-2D primary mission and how does it support the carrier strike group?'); return false;">E-2D mission and CSG integration</a>
+            <a href="#" class="suggest-link" onclick="fillAsk('How should the Mission Commander prioritize threats during multi-axis attack?'); return false;">Multi-axis threat prioritization</a>
+            <a href="#" class="suggest-link" onclick="fillAsk('What are the procedures for degraded communications?'); return false;">Degraded comms procedures</a>
+            <a href="#" class="suggest-link" onclick="fillAsk('Explain Cooperative Engagement Capability and its tactical advantages'); return false;">Cooperative Engagement Capability</a>
+            <a href="#" class="suggest-link" onclick="fillAsk('What crew resource management procedures apply during high-workload events?'); return false;">Crew resource management</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<style>
+    .suggest-link {
+        font-size: 0.82rem;
+        color: var(--olive);
+        text-decoration: none;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid var(--sand);
+        background: var(--paper);
+        transition: background 0.15s;
+    }
+    .suggest-link:hover {
+        background: var(--sand);
+        color: var(--ink);
+    }
+    .ask-answer {
+        font-size: 0.9rem;
+        line-height: 1.75;
+        color: var(--ink);
+        padding: 1.25rem;
+        background: var(--paper);
+        border-left: 4px solid var(--olive);
+        margin-bottom: 1rem;
+    }
+    .ask-source {
+        font-size: 0.78rem;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--sand);
+        color: var(--slate);
+    }
+    .ask-source:last-child { border-bottom: none; }
+    .ask-source strong {
+        color: var(--ink);
+        display: block;
+        margin-bottom: 0.2rem;
+    }
+    .ask-confidence {
+        display: inline-block;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.68rem;
+        padding: 0.15rem 0.5rem;
+        background: var(--sand);
+        color: var(--slate);
+        margin-top: 0.75rem;
+    }
+</style>
+<script>
+function fillAsk(text) {
+    document.getElementById('askInput').value = text;
+    document.getElementById('suggestedQueries').style.display = 'none';
+    document.getElementById('askInput').focus();
+}
+
+async function submitAsk() {
+    var input = document.getElementById('askInput');
+    var btn = document.getElementById('askBtn');
+    var query = input.value.trim();
+    if (!query) return;
+
+    btn.disabled = true;
+    btn.textContent = '...';
+    document.getElementById('suggestedQueries').style.display = 'none';
+
+    var area = document.getElementById('askResponse');
+    area.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--khaki); font-size:0.82rem;"><span class="spinner"></span> Retrieving...</div>';
+
+    try {
+        var resp = await fetch('/api/query', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({query: query})
+        });
+        var data = await resp.json();
+
+        if (data.error) {
+            area.innerHTML = '<div class="ask-answer" style="border-left-color: var(--red-flag);">' + data.error + '</div>';
+        } else {
+            var html = '<div class="ask-answer">' + data.answer + '</div>';
+
+            html += '<div class="ask-confidence">confidence: ' + (data.confidence * 100).toFixed(0) + '%  &middot;  ' + data.latency_ms.toFixed(0) + ' ms</div>';
+
+            if (data.sources && data.sources.length > 0) {
+                html += '<div style="margin-top: 1.25rem; border: 1px solid var(--sand);">';
+                html += '<div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; padding:0.5rem 0.75rem; background:var(--sand); color:var(--slate);">Sources (' + data.sources.length + ')</div>';
+                for (var i = 0; i < data.sources.length; i++) {
+                    var s = data.sources[i];
+                    html += '<div class="ask-source"><strong>' + s.doc_title + '</strong>' + s.excerpt + '</div>';
+                }
+                html += '</div>';
+            }
+
+            if (data.reasoning) {
+                html += '<details style="margin-top:1rem;"><summary style="font-size:0.72rem; color:var(--khaki); cursor:pointer;">Show reasoning trace</summary>';
+                html += '<div style="font-size:0.75rem; color:var(--slate); padding:0.75rem; background:var(--paper); margin-top:0.5rem; line-height:1.7; white-space:pre-wrap;">' + data.reasoning + '</div>';
+                html += '</details>';
+            }
+
+            area.innerHTML = html;
+        }
+    } catch(err) {
+        area.innerHTML = '<div class="ask-answer" style="border-left-color: var(--red-flag);">Connection error: ' + err.message + '</div>';
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Ask';
+}
+</script>
+{% endblock %}
