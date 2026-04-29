@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1 class="page-title">About ELLMENT</h1>
+<p class="page-subtitle">E-2D Large Language Model Entity — Phase I Architecture Demonstration</p>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">◆ Program Overview</div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;">
+            <p><strong>Topic:</strong> DON26BZ01-NV010 — E-2D Large Language Model Entity (ELLMENT)</p>
+            <p><strong>Performer:</strong> Foundry Trace Systems LLC</p>
+            <p><strong>Phase:</strong> I — Architecture Definition & Baseline NLP Capability</p>
+            <p><strong>Period of Performance:</strong> 6 months</p>
+            <br>
+            <p>ELLMENT provides a foundational LLMOps architecture for deploying Large Language Models as mission decision-aid tools for the E-2D Advanced Hawkeye platform. The system enables crew members to rapidly query tactical doctrine, operational procedures, and threat information using natural language.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">🎯 Phase I Objectives</div>
+        <ul style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 1.5rem; line-height: 2;">
+            <li>Define LLMOps architecture for tactical NLP</li>
+            <li>Demonstrate baseline RAG capability over surrogate doctrine</li>
+            <li>Evaluate model options with US provenance compliance</li>
+            <li>Assess SWaP deployment feasibility for airborne/shipboard</li>
+            <li>Establish evaluation metrics framework</li>
+            <li>Plan data requirements for Phase II</li>
+        </ul>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">⟩ Architecture: Retrieval-Augmented Generation (RAG)</div>
+    <div class="pipeline-flow">
+        <div class="pipeline-stage">
+            <div class="pipeline-stage-label">Input</div>
+            <div class="pipeline-stage-name">User Query</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage">
+            <div class="pipeline-stage-label">NLP</div>
+            <div class="pipeline-stage-name">Query Analysis</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage">
+            <div class="pipeline-stage-label">Search</div>
+            <div class="pipeline-stage-name">Vector Retrieval</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage">
+            <div class="pipeline-stage-label">LLM</div>
+            <div class="pipeline-stage-name">Generate Answer</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage">
+            <div class="pipeline-stage-label">Verify</div>
+            <div class="pipeline-stage-name">Source Attribution</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage">
+            <div class="pipeline-stage-label">Output</div>
+            <div class="pipeline-stage-name">Decision Aid</div>
+        </div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">🔒 Security & Compliance</div>
+        <table>
+            <tr><td>Classification</td><td><span class="badge badge-yellow">UNCLASSIFIED (Demo)</span></td></tr>
+            <tr><td>Model Provenance</td><td><span class="badge badge-green">US-Owned/Operated</span></td></tr>
+            <tr><td>Foreign Influence</td><td><span class="badge badge-green">None</span></td></tr>
+            <tr><td>Network Dependency</td><td><span class="badge badge-green">Air-gapped capable</span></td></tr>
+            <tr><td>Data at Rest</td><td><span class="badge badge-blue">Encrypted (AES-256)</span></td></tr>
+            <tr><td>Audit Logging</td><td><span class="badge badge-green">Full pipeline audit</span></td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <div class="card-header">📋 Key Differentiators</div>
+        <ul style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 1.5rem; line-height: 2;">
+            <li><strong>LLMOps Framework</strong> — not just a chatbot wrapper</li>
+            <li><strong>Explainability-first</strong> — full source attribution & reasoning</li>
+            <li><strong>Model-agnostic</strong> — plug-in architecture for any LLM</li>
+            <li><strong>Offline-capable</strong> — no cloud dependencies</li>
+            <li><strong>SWaP-optimized</strong> — airborne deployment path</li>
+            <li><strong>Evaluation built-in</strong> — automated quality metrics</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

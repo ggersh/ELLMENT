@@ -1,0 +1,146 @@
+[
+  {
+    "id": "doc-001",
+    "title": "E-2D Advanced Hawkeye Overview",
+    "source": "NAVAIR Public Affairs",
+    "classification": "UNCLASSIFIED",
+    "chunks": [
+      {
+        "id": "chunk-001-01",
+        "text": "The E-2D Advanced Hawkeye is the Navy's all-weather, carrier-based tactical battle management airborne early warning command and control aircraft. It provides the carrier strike group with critical situational awareness, threat detection, and the ability to coordinate offensive and defensive operations across air, surface, and subsurface domains."
+      },
+      {
+        "id": "chunk-001-02",
+        "text": "The E-2D features a two-generation leap in radar capability with its AN/APY-9 radar system, providing mechanical and electronic scanning for 360-degree coverage. The radar enables detection of low-observable targets at extended ranges and can track maritime and airborne contacts simultaneously in heavy clutter environments."
+      },
+      {
+        "id": "chunk-001-03",
+        "text": "The E-2D's Cooperative Engagement Capability (CEC) enables real-time sharing of sensor data with other ships and aircraft in the network, creating a composite track picture that is superior to any single platform's view. This allows fire control quality data to be shared across distributed platforms for integrated air and missile defense."
+      }
+    ]
+  },
+  {
+    "id": "doc-002",
+    "title": "Airborne Early Warning Tactics, Techniques, and Procedures",
+    "source": "NWP 3-56 (Surrogate)",
+    "classification": "UNCLASSIFIED // SURROGATE",
+    "chunks": [
+      {
+        "id": "chunk-002-01",
+        "text": "Airborne early warning aircraft establish detection barriers by positioning at optimal altitudes and ranges to maximize radar horizon coverage. The aircraft's station is selected based on threat axis, distance to the force, and required detection range. Standard barrier positions include forward barrier, flank barrier, and aft barrier configurations."
+      },
+      {
+        "id": "chunk-002-02",
+        "text": "The Mission Commander (MC) aboard the E-2D is responsible for tactical battle management, including threat prioritization, weapons assignment, and coordination with surface and airborne combatants. The MC must maintain continuous awareness of the air picture, surface picture, and electronic warfare environment to make effective engagement recommendations."
+      },
+      {
+        "id": "chunk-002-03",
+        "text": "Threat assessment procedures follow a priority hierarchy: 1) Hostile air contacts within weapons engagement zone, 2) Unknown contacts on threatening vectors, 3) Electronic warfare emitters indicating targeting activity, 4) Surface contacts exhibiting hostile intent. Each threat level requires specific reporting procedures and engagement authority protocols."
+      }
+    ]
+  },
+  {
+    "id": "doc-003",
+    "title": "Carrier Strike Group Air Defense Procedures",
+    "source": "ATP 3-04.1 (Surrogate)",
+    "classification": "UNCLASSIFIED // SURROGATE",
+    "chunks": [
+      {
+        "id": "chunk-003-01",
+        "text": "Integrated Air and Missile Defense (IAMD) requires continuous coordination between airborne early warning platforms and surface combatants. The E-2D serves as the primary air control platform, managing Combat Air Patrol (CAP) stations, vectoring interceptors, and coordinating surface-to-air missile engagements through CEC data links."
+      },
+      {
+        "id": "chunk-003-02",
+        "text": "Identification procedures for unknown air contacts follow the hostile criteria established in the Rules of Engagement (ROE). Factors include: flight profile consistency with known commercial routes, IFF response, compliance with warnings, electronic emissions, and correlation with intelligence reporting. Positive identification must be achieved before weapons release unless hostile act/hostile intent criteria are met."
+      },
+      {
+        "id": "chunk-003-03",
+        "text": "During degraded communications, the airborne early warning platform assumes autonomous battle management authority per pre-briefed engagement protocols. The Mission Commander must balance weapons tight and weapons free postures based on threat density, friendly force positions, and remaining weapons inventory across the force."
+      }
+    ]
+  },
+  {
+    "id": "doc-004",
+    "title": "Electronic Warfare Support and Coordination",
+    "source": "JP 3-13.1 (Surrogate)",
+    "classification": "UNCLASSIFIED // SURROGATE",
+    "chunks": [
+      {
+        "id": "chunk-004-01",
+        "text": "Electronic support measures (ESM) aboard airborne early warning platforms detect, intercept, and identify electromagnetic emissions to provide threat warning and situational awareness. The E-2D's passive detection systems correlate emitter parameters with known threat databases to classify contacts and assess threat capability."
+      },
+      {
+        "id": "chunk-004-02",
+        "text": "Electromagnetic interference deconfliction requires careful frequency management. The E-2D coordinates with electronic attack assets to ensure radar operations are not degraded during jamming operations. Time-sharing and geographic deconfliction are primary methods for managing co-site interference between active sensors and electronic warfare systems."
+      }
+    ]
+  },
+  {
+    "id": "doc-005",
+    "title": "Maritime Domain Awareness Operations",
+    "source": "NWP 3-32 (Surrogate)",
+    "classification": "UNCLASSIFIED // SURROGATE",
+    "chunks": [
+      {
+        "id": "chunk-005-01",
+        "text": "Maritime domain awareness requires continuous surveillance of surface contacts within the area of responsibility. The E-2D's overland and overwater radar modes enable detection and tracking of surface vessels at extended ranges. Contact reports include position, course, speed, and radar cross-section estimates for classification purposes."
+      },
+      {
+        "id": "chunk-005-02",
+        "text": "The common operational picture (COP) for maritime domain awareness integrates data from multiple sensors including airborne radar, satellite imagery, AIS transponders, and reporting from surface platforms. Data fusion algorithms correlate contacts across sources to maintain accurate track files and reduce false correlations."
+      }
+    ]
+  },
+  {
+    "id": "doc-006",
+    "title": "Mission Planning and Briefing Procedures",
+    "source": "NATOPS General (Surrogate)",
+    "classification": "UNCLASSIFIED // SURROGATE",
+    "chunks": [
+      {
+        "id": "chunk-006-01",
+        "text": "Pre-mission planning for E-2D operations includes threat assessment review, communications plan development, station assignment determination, and Rules of Engagement briefing. The mission planning cycle typically begins 24 hours prior to launch with intelligence updates and concludes with a crew brief 2 hours prior to manning aircraft."
+      },
+      {
+        "id": "chunk-006-02",
+        "text": "Mission execution checklists cover system initialization, radar mode selection, data link establishment, and initial contact correlation. The crew coordinates with the Carrier Air Traffic Control Center (CATCC) for departure and with Tactical Flag Command Center (TFCC) for operational tasking updates throughout the mission."
+      },
+      {
+        "id": "chunk-006-03",
+        "text": "Post-mission debrief procedures require the crew to document significant tactical events, system performance anomalies, lessons learned, and intelligence observations. Debrief data feeds into the next planning cycle and contributes to long-term tactics development and training curriculum updates."
+      }
+    ]
+  },
+  {
+    "id": "doc-007",
+    "title": "Data Link Operations",
+    "source": "NWP 6-02 (Surrogate)",
+    "classification": "UNCLASSIFIED // SURROGATE",
+    "chunks": [
+      {
+        "id": "chunk-007-01",
+        "text": "Link-16 is the primary tactical data link for E-2D operations, providing jam-resistant, secure communications for track sharing, weapons coordination, and situational awareness. The E-2D serves as a Net Control Station (NCS) for Link-16 networks, managing time slot allocation and network participation."
+      },
+      {
+        "id": "chunk-007-02",
+        "text": "Cooperative Engagement Capability (CEC) operates as a sensor-netting system that fuses radar data from multiple platforms into a single integrated air picture. Unlike Link-16 which shares processed tracks, CEC shares raw measurement data enabling fire-control quality composite tracking of targets beyond any single sensor's capability."
+      }
+    ]
+  },
+  {
+    "id": "doc-008",
+    "title": "Crew Resource Management",
+    "source": "OPNAVINST 3710.7 (Surrogate)",
+    "classification": "UNCLASSIFIED // SURROGATE",
+    "chunks": [
+      {
+        "id": "chunk-008-01",
+        "text": "Crew resource management (CRM) in the E-2D requires effective communication, workload distribution, and decision-making under high-stress tactical scenarios. The five-person crew must maintain coordination between the pilot, co-pilot, Combat Information Center Officer (CICO), Air Control Officer (ACO), and Radar Operator (RO) during complex multi-threat engagements."
+      },
+      {
+        "id": "chunk-008-02",
+        "text": "Task saturation indicators include missed radio calls, delayed threat reporting, fixation on single contacts, and breakdown in standard communication protocols. CRM procedures require crew members to actively monitor for saturation indicators in others and verbalize workload concerns using standard phraseology."
+      }
+    ]
+  }
+]

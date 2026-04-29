@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Pipeline Dashboard{% endblock %}
+{% block content %}
+<h1 class="page-title">LLMOps Pipeline Dashboard</h1>
+<p class="page-subtitle">Real-time architecture overview — ELLMENT Mission Decision Aid</p>
+
+<!-- Pipeline Flow Diagram -->
+<div class="card">
+    <div class="card-header">⟩ Pipeline Architecture</div>
+    <div class="pipeline-flow">
+        <div class="pipeline-stage active">
+            <div class="pipeline-stage-label">Stage 1</div>
+            <div class="pipeline-stage-name">Ingest</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage active">
+            <div class="pipeline-stage-label">Stage 2</div>
+            <div class="pipeline-stage-name">Chunk</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage active">
+            <div class="pipeline-stage-label">Stage 3</div>
+            <div class="pipeline-stage-name">Vectorize</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage active">
+            <div class="pipeline-stage-label">Stage 4</div>
+            <div class="pipeline-stage-name">Retrieve</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage active">
+            <div class="pipeline-stage-label">Stage 5</div>
+            <div class="pipeline-stage-name">Generate</div>
+        </div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-stage active">
+            <div class="pipeline-stage-label">Stage 6</div>
+            <div class="pipeline-stage-name">Evaluate</div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Grid -->
+<div class="grid-4">
+    <div class="stat-box">
+        <div class="stat-value">{{ stats.documents }}</div>
+        <div class="stat-label">Documents</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value">{{ stats.chunks }}</div>
+        <div class="stat-label">Chunks Indexed</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value">{{ corpus_stats.vocabulary_size }}</div>
+        <div class="stat-label">Vocabulary Terms</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value">{{ stats.queries }}</div>
+        <div class="stat-label">Queries Processed</div>
+    </div>
+</div>
+
+<!-- System Status -->
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">◉ System Status</div>
+        <table>
+            <tr><td>RAG Engine</td><td><span class="badge badge-green">Online</span></td></tr>
+            <tr><td>Corpus Loaded</td><td><span class="badge badge-green">{{ stats.documents }} docs</span></td></tr>
+            <tr><td>Vectorizer</td><td><span class="badge badge-green">TF-IDF Fitted</span></td></tr>
+            <tr><td>Active Model</td><td><span class="badge badge-blue">ellment-baseline-v1</span></td></tr>
+            <tr><td>Classification</td><td><span class="badge badge-yellow">UNCLASSIFIED</span></td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <div class="card-header">⊞ Recent Pipeline Activity</div>
+        {% if recent_metrics %}
+        <table>
+            <tr><th>Stage</th><th>Duration</th><th>Status</th></tr>
+            {% for m in recent_metrics %}
+            <tr>
+                <td>{{ m['stage'] }}</td>
+                <td>{{ "%.1f"|format(m['duration_ms']) }}ms</td>
+                <td>{% if m['success'] %}<span class="badge badge-green">OK</span>{% else %}<span class="badge badge-red">FAIL</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="color: var(--text-muted); font-size: 0.85rem;">No pipeline activity yet. Submit a query to see metrics.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

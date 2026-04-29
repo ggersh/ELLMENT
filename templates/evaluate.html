@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Evaluation{% endblock %}
+{% block content %}
+<h1 class="page-title">Evaluation Metrics</h1>
+<p class="page-subtitle">Automated quality assessment of generated responses</p>
+
+<!-- Aggregate Metrics -->
+{% if aggregate and aggregate['total'] %}
+<div class="grid-4" style="margin-bottom: 1.5rem;">
+    <div class="stat-box">
+        <div class="stat-value" style="color: var(--accent);">{{ "%.0f"|format((aggregate['avg_relevance'] or 0) * 100) }}%</div>
+        <div class="stat-label">Avg Relevance</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value" style="color: var(--accent-green);">{{ "%.0f"|format((aggregate['avg_faithfulness'] or 0) * 100) }}%</div>
+        <div class="stat-label">Avg Faithfulness</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value" style="color: var(--accent-purple);">{{ "%.0f"|format((aggregate['avg_completeness'] or 0) * 100) }}%</div>
+        <div class="stat-label">Avg Completeness</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-value" style="color: var(--accent-yellow);">{{ "%.0f"|format((aggregate['avg_overall'] or 0) * 100) }}%</div>
+        <div class="stat-label">Overall Score</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">📊 Evaluation History ({{ aggregate['total'] }} evaluations)</div>
+    <table>
+        <tr><th>Query</th><th>Relevance</th><th>Faithfulness</th><th>Completeness</th><th>Latency</th><th>Overall</th></tr>
+        {% for e in evaluations %}
+        <tr>
+            <td style="max-width:300px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ e['query_text'] }}</td>
+            <td>{{ "%.0f"|format(e['relevance_score'] * 100) }}%</td>
+            <td>{{ "%.0f"|format(e['faithfulness_score'] * 100) }}%</td>
+            <td>{{ "%.0f"|format(e['completeness_score'] * 100) }}%</td>
+            <td>{{ "%.0f"|format(e['latency_score'] * 100) }}%</td>
+            <td><strong>{{ "%.0f"|format(e['overall_score'] * 100) }}%</strong></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% else %}
+<div class="card" style="text-align: center; padding: 3rem;">
+    <p style="color: var(--text-muted); font-size: 1rem;">No evaluations yet.</p>
+    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Submit queries on the <a href="{{ url_for('query_page') }}" style="color: var(--accent);">Query page</a> to generate evaluation data.</p>
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-header">ℹ Metric Definitions</div>
+    <table>
+        <tr><th>Metric</th><th>Description</th><th>Weight</th></tr>
+        <tr><td><strong>Relevance</strong></td><td>How well does the response address the query intent?</td><td>35%</td></tr>
+        <tr><td><strong>Faithfulness</strong></td><td>Is every claim grounded in source documents?</td><td>30%</td></tr>
+        <tr><td><strong>Completeness</strong></td><td>Does the response cover all aspects of the query?</td><td>20%</td></tr>
+        <tr><td><strong>Latency</strong></td><td>Is the response time within operational bounds?</td><td>15%</td></tr>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Mission Query{% endblock %}
+{% block content %}
+<h1 class="page-title">Mission Decision Aid</h1>
+<p class="page-subtitle">Natural language query interface — ask tactical doctrine questions</p>
+
+<!-- Query Input -->
+<div class="query-input-area">
+    <input type="text" class="query-input" id="queryInput"
+           placeholder="Ask a tactical question (e.g., 'How does the E-2D prioritize threats?')"
+           onkeypress="if(event.key==='Enter')submitQuery()">
+    <button class="btn btn-primary" id="submitBtn" onclick="submitQuery()">▶ Query</button>
+</div>
+
+<!-- Response Area -->
+<div id="responseArea"></div>
+
+<!-- Query History -->
+<div class="card" style="margin-top: 1.5rem;">
+    <div class="card-header">⟳ Query History</div>
+    {% if recent_queries %}
+    <table>
+        <tr><th>Query</th><th>Confidence</th><th>Time</th></tr>
+        {% for q in recent_queries %}
+        <tr>
+            <td style="max-width:400px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ q['text'] }}</td>
+            <td>{% if q['confidence'] %}<span class="badge badge-{% if q['confidence'] > 0.7 %}green{% elif q['confidence'] > 0.4 %}yellow{% else %}red{% endif %}">{{ "%.0f"|format(q['confidence'] * 100) }}%</span>{% else %}—{% endif %}</td>
+            <td style="color: var(--text-muted);">{{ q['timestamp'][:16] if q['timestamp'] else '' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p style="color: var(--text-muted); font-size: 0.85rem;">No queries yet. Try asking a question above.</p>
+    {% endif %}
+</div>
+
+<!-- Sample Queries -->
+<div class="card">
+    <div class="card-header">? Sample Queries</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <button class="btn" style="background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border);" onclick="setQuery('What is the E-2D\\'s primary role in carrier strike group operations?')">E-2D Role</button>
+        <button class="btn" style="background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border);" onclick="setQuery('How does the Mission Commander prioritize threats?')">Threat Priority</button>
+        <button class="btn" style="background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border);" onclick="setQuery('What happens during degraded communications?')">Degraded Comms</button>
+        <button class="btn" style="background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border);" onclick="setQuery('Explain Cooperative Engagement Capability')">CEC</button>
+        <button class="btn" style="background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border);" onclick="setQuery('What are crew resource management procedures?')">CRM</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function setQuery(text) {
+    document.getElementById('queryInput').value = text;
+}
+
+async function submitQuery() {
+    const input = document.getElementById('queryInput');
+    const btn = document.getElementById('submitBtn');
+    const query = input.value.trim();
+    if (!query) return;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Processing...';
+
+    const area = document.getElementById('responseArea');
+    area.innerHTML = '<div class="card" style="text-align:center; padding:2rem;"><span class="spinner"></span> Running RAG pipeline...</div>';
+
+    try {
+        const resp = await fetch('/api/query', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({query: query})
+        });
+        const data = await resp.json();
+
+        if (data.error) {
+            area.innerHTML = `<div class="response-card" style="border-left-color: var(--accent-red);"><p>${data.error}</p></div>`;
+        } else {
+            const confColor = data.confidence > 0.7 ? 'var(--accent-green)' : data.confidence > 0.4 ? 'var(--accent-yellow)' : 'var(--accent-red)';
+            let sourcesHtml = data.sources.map(s => `
+                <div class="source-card">
+                    <div class="source-title">📄 ${s.doc_title} <span class="badge badge-blue">${(s.relevance_score * 100).toFixed(0)}% match</span></div>
+                    <div class="source-excerpt">${s.excerpt}</div>
+                </div>
+            `).join('');
+
+            area.innerHTML = `
+                <div class="response-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                        <span class="badge badge-blue">${data.model_id}</span>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">${data.latency_ms.toFixed(0)}ms | Confidence: ${(data.confidence*100).toFixed(0)}%</span>
+                    </div>
+                    <div class="response-answer">${data.answer}</div>
+                    <div class="confidence-bar"><div class="confidence-fill" style="width:${data.confidence*100}%; background:${confColor};"></div></div>
+
+                    <div style="margin-top:1rem;">
+                        <div class="card-header">📚 Sources (${data.sources.length})</div>
+                        ${sourcesHtml}
+                    </div>
+
+                    <div style="margin-top:1rem;">
+                        <div class="card-header">📊 Evaluation</div>
+                        <div class="metric-bar"><span class="metric-label">Relevance</span><div class="metric-track"><div class="metric-fill" style="width:${data.evaluation.relevance*100}%; background:var(--accent);"></div></div><span class="metric-value">${(data.evaluation.relevance*100).toFixed(0)}%</span></div>
+                        <div class="metric-bar"><span class="metric-label">Faithfulness</span><div class="metric-track"><div class="metric-fill" style="width:${data.evaluation.faithfulness*100}%; background:var(--accent-green);"></div></div><span class="metric-value">${(data.evaluation.faithfulness*100).toFixed(0)}%</span></div>
+                        <div class="metric-bar"><span class="metric-label">Completeness</span><div class="metric-track"><div class="metric-fill" style="width:${data.evaluation.completeness*100}%; background:var(--accent-purple);"></div></div><span class="metric-value">${(data.evaluation.completeness*100).toFixed(0)}%</span></div>
+                        <div class="metric-bar"><span class="metric-label">Latency</span><div class="metric-track"><div class="metric-fill" style="width:${data.evaluation.latency*100}%; background:var(--accent-yellow);"></div></div><span class="metric-value">${(data.evaluation.latency*100).toFixed(0)}%</span></div>
+                    </div>
+
+                    <details style="margin-top:1rem;">
+                        <summary style="cursor:pointer; color:var(--accent-green); font-size:0.8rem;">▸ Reasoning Chain (Explainability)</summary>
+                        <div class="reasoning-panel">${data.reasoning}</div>
+                    </details>
+                </div>
+            `;
+        }
+    } catch(err) {
+        area.innerHTML = `<div class="response-card" style="border-left-color: var(--accent-red);"><p>Error: ${err.message}</p></div>`;
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '▶ Query';
+}
+</script>
+{% endblock %}

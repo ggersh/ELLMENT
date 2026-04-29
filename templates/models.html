@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Model Registry{% endblock %}
+{% block content %}
+<h1 class="page-title">Model Registry & Provenance</h1>
+<p class="page-subtitle">LLM candidates with US ownership and SWaP compliance tracking</p>
+
+<div class="card">
+    <div class="card-header">🧠 Registered Models</div>
+    <table>
+        <tr><th>Model</th><th>Provider</th><th>Parameters</th><th>US-Owned</th><th>Open Source</th><th>License</th><th>Memory (GB)</th><th>Power (W)</th></tr>
+        {% for m in models %}
+        <tr>
+            <td><strong>{{ m['name'] }}</strong><br><span style="font-size:0.7rem; color:var(--text-muted);">{{ m['id'] }}</span></td>
+            <td>{{ m['provider'] }}</td>
+            <td>{{ m['parameters'] }}</td>
+            <td>{% if m['us_owned'] %}<span class="badge badge-green">✓ US</span>{% else %}<span class="badge badge-red">✗ Foreign</span>{% endif %}</td>
+            <td>{% if m['open_source'] %}<span class="badge badge-blue">Open</span>{% else %}<span class="badge badge-purple">Commercial</span>{% endif %}</td>
+            <td style="font-size: 0.75rem; color: var(--text-muted);">{{ m['license'] }}</td>
+            <td>{{ m['swap_memory_gb'] }}</td>
+            <td>{{ m['swap_power_watts'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <div class="card-header">⚠ Provenance Requirements</div>
+    <ul style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 1.5rem; line-height: 1.8;">
+        <li><strong>US-Owned & Operated:</strong> Solution must have no foreign influence per TPOC guidance</li>
+        <li><strong>Model Transparency:</strong> Full explainability of model decision-making required</li>
+        <li><strong>Information Assurance:</strong> Must comply with DoD IA policies for classified environments</li>
+        <li><strong>Provenance Tracking:</strong> Training data lineage and model versioning for audit</li>
+        <li><strong>No External Dependencies:</strong> Must operate in air-gapped / EMCON environments</li>
+    </ul>
+</div>
+{% endblock %}
