@@ -2,7 +2,7 @@
 {% block title %}Corpus{% endblock %}
 {% block content %}
 <h1 class="page-title">Document Corpus</h1>
-<p class="page-subtitle">Ingested doctrine and reference materials for RAG retrieval</p>
+<p class="page-subtitle">Ingested reference materials available for retrieval</p>
 
 <div class="grid-3">
     <div class="stat-box">
@@ -15,33 +15,33 @@
     </div>
     <div class="stat-box">
         <div class="stat-value">{{ stats.vocabulary_size }}</div>
-        <div class="stat-label">Vocabulary Size</div>
+        <div class="stat-label">Vocabulary</div>
     </div>
 </div>
 
 <div class="card">
-    <div class="card-header">📄 Ingested Documents</div>
+    <div class="card-header">Ingested Documents</div>
     <table>
-        <tr><th>Title</th><th>Source</th><th>Classification</th><th>Chunks</th><th>Ingested</th></tr>
+        <tr><th>Title</th><th>Source</th><th>Classification</th><th>Chunks</th><th>Date</th></tr>
         {% for doc in documents %}
         <tr>
             <td><strong>{{ doc['title'] }}</strong></td>
-            <td style="color: var(--text-muted);">{{ doc['source'] }}</td>
+            <td style="color: var(--khaki);">{{ doc['source'] }}</td>
             <td><span class="badge badge-yellow">{{ doc['classification'] }}</span></td>
             <td>{{ doc['chunk_count'] }}</td>
-            <td style="color: var(--text-muted);">{{ doc['ingested_at'][:10] if doc['ingested_at'] else '' }}</td>
+            <td style="color: var(--khaki);">{{ doc['ingested_at'][:10] if doc['ingested_at'] else '' }}</td>
         </tr>
         {% endfor %}
     </table>
 </div>
 
 <div class="card">
-    <div class="card-header">ℹ Corpus Notes</div>
-    <ul style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 1.5rem; line-height: 1.8;">
-        <li>All documents are <strong>UNCLASSIFIED surrogate data</strong> for Phase I demonstration</li>
-        <li>Production deployment would ingest classified TTPs, mission logs, and communication data</li>
-        <li>TF-IDF vectorization enables offline operation (no cloud API dependency)</li>
-        <li>Architecture supports plug-in replacement with dense embeddings (e.g., sentence-transformers)</li>
+    <div class="card-header">Notes</div>
+    <ul style="font-size: 0.82rem; color: var(--slate); padding-left: 1.5rem; line-height: 1.9;">
+        <li>All documents are <strong>unclassified surrogate data</strong> for Phase I demonstration purposes</li>
+        <li>Production system would ingest classified TTPs, mission logs, and communication records</li>
+        <li>TF-IDF vectorization enables fully offline operation without cloud dependencies</li>
+        <li>Architecture supports replacement with dense embeddings (sentence-transformers) in Phase II</li>
     </ul>
 </div>
 {% endblock %}

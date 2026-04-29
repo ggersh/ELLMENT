@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ELLMENT{% endblock %} — E-2D LLM Entity</title>
+    <title>{% block title %}ELLMENT{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <nav class="topnav">
         <div class="nav-brand">
-            <span class="brand-icon">◆</span>
+            <span class="brand-icon">&#9670;</span>
             <span class="brand-text">ELLMENT</span>
-            <span class="brand-sub">E-2D Large Language Model Entity</span>
+            <span class="brand-sub">LLMOps</span>
         </div>
         <div class="nav-links">
             <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Pipeline</a>
@@ -27,7 +27,7 @@
         {% block content %}{% endblock %}
     </main>
     <footer class="footer">
-        <span>ELLMENT v1.0 — Foundry Trace Systems — UNCLASSIFIED // FOR DEMONSTRATION ONLY</span>
+        Foundry Trace Systems LLC &mdash; ELLMENT v1.0 &mdash; Unclassified / For Demonstration Only
     </footer>
     {% block scripts %}{% endblock %}
 </body>

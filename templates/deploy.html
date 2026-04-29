@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Deployment Planner{% endblock %}
 {% block content %}
-<h1 class="page-title">SWaP Deployment Planner</h1>
-<p class="page-subtitle">Size, Weight, and Power analysis for in-theater deployment options</p>
+<h1 class="page-title">Deployment Planner</h1>
+<p class="page-subtitle">Size, Weight, and Power analysis for in-theater deployment</p>
 
 <div class="card">
-    <div class="card-header">🖥 Deployment Configurations</div>
+    <div class="card-header">Hardware Configurations</div>
     <table>
         <tr><th>Configuration</th><th>Platform</th><th>GPU</th><th>GPU Mem</th><th>RAM</th><th>Power</th><th>Weight</th><th>Compatible Models</th></tr>
         {% for c in configs %}
@@ -17,7 +17,7 @@
             <td>{{ c['ram_gb'] }} GB</td>
             <td class="{% if c['power_watts'] <= 100 %}swap-cell-good{% elif c['power_watts'] <= 500 %}swap-cell-warn{% else %}swap-cell-bad{% endif %}">{{ c['power_watts'] }}W</td>
             <td>{{ c['weight_kg'] }} kg</td>
-            <td style="font-size: 0.75rem; color: var(--text-muted);">{{ c['compatible_models'] }}</td>
+            <td style="font-size: 0.72rem; color: var(--khaki);">{{ c['compatible_models'] }}</td>
         </tr>
         {% endfor %}
     </table>
@@ -25,7 +25,7 @@
 
 <div class="grid-2">
     <div class="card">
-        <div class="card-header">📐 Deployment Trade-offs</div>
+        <div class="card-header">Trade-off Matrix</div>
         <table>
             <tr><th>Factor</th><th>Airborne (E-2D)</th><th>Shipboard</th><th>Shore SCIF</th></tr>
             <tr><td>Compute</td><td class="swap-cell-bad">Limited</td><td class="swap-cell-warn">Moderate</td><td class="swap-cell-good">Full</td></tr>
@@ -37,15 +37,15 @@
         </table>
     </div>
     <div class="card">
-        <div class="card-header">🎯 Recommended Deployment Strategy</div>
-        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8; padding: 0.5rem;">
+        <div class="card-header">Phased Deployment Strategy</div>
+        <div style="font-size: 0.82rem; color: var(--slate); line-height: 1.9; padding: 0.5rem;">
             <p><strong>Phase I (Current):</strong> Shore-based SCIF for architecture validation and model training using full-capability compute.</p>
             <br>
-            <p><strong>Phase II Target:</strong> Shipboard deployment with 8B-parameter model (LLaMA 3) on carrier server infrastructure.</p>
+            <p><strong>Phase II Target:</strong> Shipboard deployment with 8B-parameter model on carrier server infrastructure.</p>
             <br>
-            <p><strong>Phase III Vision:</strong> Airborne-optimized compact model (Phi-3 class) running directly on E-2D mission computer for real-time tactical decision support without connectivity dependency.</p>
+            <p><strong>Phase III Vision:</strong> Airborne-optimized compact model running on E-2D mission computer for real-time tactical decision support without connectivity dependency.</p>
             <br>
-            <p style="color: var(--accent-yellow);">⚠ Key constraint: Airborne deployment requires model distillation/quantization to meet &lt;200W power budget and 8GB memory limit.</p>
+            <p style="color: var(--rust); font-weight: 600;">Key constraint: Airborne deployment requires model distillation and quantization to meet &lt;200W power budget and 8GB memory limit.</p>
         </div>
     </div>
 </div>
